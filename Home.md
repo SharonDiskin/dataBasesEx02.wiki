@@ -124,4 +124,40 @@ server {
 }
 ```
 
-Check if the N
+Check if the Nginx configuration is set up correctly:
+
+```bash
+sudo nginx -t
+```
+
+If the configuration test is successful, restart the Nginx service:
+
+```bash
+sudo service nginx restart
+```
+
+## Avalanche Health Check
+
+Use the following command to check the health of the Avalanche service:
+
+```bash
+curl 127.0.0.1:9650/ext/health
+```
+
+You can monitor the ETA of bootstrapping with this command:
+
+```bash
+curl -X GET http://localhost:9650/ext/metrics | grep -2 avalanche_P_bs_eta_fetching_complete
+```
+
+## Network and Security
+
+Configure your firewall or security group to allow traffic through the necessary ports. Here are the necessary rules:
+
+1. Authorise TCP access from `75.101.218.210/32` on port `22`
+2. Authorise TCP access from `all` on port `80`
+3. Authorise TCP+UDP access from `all` on port `9650`
+4. Authorise TCP+UDP access from `all` on port `9651`
+5. Refuse all IPv4 traffic
+
+> **Note**: The specific commands for configuring these rules will depend on your firewall or security group provider.
